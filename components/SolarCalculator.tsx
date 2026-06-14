@@ -405,32 +405,47 @@ export default function SolarCalculator() {
                 <h3 className="relative z-20 font-abhaya text-[20px] text-white">
                   Your Solar Savings Estimate
                 </h3>
-                <div className="absolute right-2 -top-12 block h-48 w-40 sm:right-4 sm:-top-16 sm:h-90 sm:w-80 lg:right-6 lg:-top-16.25 lg:h-89.25 lg:w-82.75 pointer-events-none z-10">
+              </div>
+              <div className="relative rounded-b-[10px] bg-[#fffdf9] px-6 py-5 shadow-card flex items-center justify-between gap-2 sm:block">
+                <div className="flex-1">
+                  <p className="font-afacad text-[17px] text-black/80">
+                    You can save
+                  </p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-afacad text-[35px] font-bold text-brand-green">
+                      ₹{formatIndianCurrency(result.yearlySavings)}
+                    </span>
+                    <span className="font-afacad text-[12px] text-brand-blue">
+                      / year
+                    </span>
+                  </div>
+                  <p className="mt-1 font-afacad text-[12px] text-brand-blue">
+                    This is equal to ₹
+                    {formatIndianCurrency(result.monthlySavings)} per month !
+                  </p>
+                </div>
+                
+                {/* Mobile-only image container: sits entirely in the vertical length of the white rectangle */}
+                <div className="relative w-28 h-24 shrink-0 pointer-events-none sm:hidden">
                   <Image
                     src={images.calculator.house}
                     alt=""
                     fill
-                    className="object-contain object-top-right"
+                    className="object-contain object-right"
                     unoptimized
                   />
                 </div>
               </div>
-              <div className="rounded-b-[10px] bg-[#fffdf9] px-6 py-5 shadow-card">
-                <p className="font-afacad text-[17px] text-black/80">
-                  You can save
-                </p>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-afacad text-[35px] font-bold text-brand-green">
-                    ₹{formatIndianCurrency(result.yearlySavings)}
-                  </span>
-                  <span className="font-afacad text-[12px] text-brand-blue">
-                    / year
-                  </span>
-                </div>
-                <p className="mt-1 font-afacad text-[12px] text-brand-blue">
-                  This is equal to ₹
-                  {formatIndianCurrency(result.monthlySavings)} per month !
-                </p>
+
+              {/* Desktop/Tablet-only image container: overlaps header and white box */}
+              <div className="hidden sm:block absolute right-4 -top-16 sm:h-90 sm:w-80 lg:right-6 lg:-top-16.25 lg:h-89.25 lg:w-82.75 pointer-events-none z-30">
+                <Image
+                  src={images.calculator.house}
+                  alt=""
+                  fill
+                  className="object-contain object-top-right"
+                  unoptimized
+                />
               </div>
             </div>
 
