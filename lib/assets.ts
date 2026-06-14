@@ -63,7 +63,7 @@ export const assetPaths = {
     qualityTag: "/assets/solutions/tick.png",
     line: "", // → /assets/icons/green-line.png
     phone: "/assets/solutions/call.png",
-    arrow: "",
+    arrow: "/assets/solutions/Arrow.png",
   },
   calculator: {
     /**
@@ -79,10 +79,10 @@ export const assetPaths = {
     houseIcon: "/assets/calculator/property type.png",
     roof: "/assets/calculator/available roof area.png",
     protect: "/assets/calculator/secu.png",
-    thunder: "/assets/calculator/thunder.png",
+    thunder: "/assets/calculator/thunder1.png",
     money: "/assets/calculator/25 yrs savings.png",
     leaf: "/assets/calculator/CO2 Reduction.png",
-    lightning: "/assets/calculator/payback period.png",
+    lightning: "/assets/calculator/thunder1.png",
     solarPanel: "/assets/calculator/system size.png",
     line: "",
     homeSmall: "/assets/calculator/Home.png",
