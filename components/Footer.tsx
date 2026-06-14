@@ -163,7 +163,7 @@ export default function Footer() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Failed to subscribe.");
       setNewsletterStatus("success");
-      setNewsletterFeedback("Subscribed successfully! Check your inbox soon.");
+      setNewsletterFeedback(result.message || "Subscribed successfully! Check your inbox soon.");
       setNewsletterEmail("");
     } catch (error) {
       setNewsletterStatus("error");

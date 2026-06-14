@@ -21,21 +21,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: storageResult.message }, { status: 400 });
     }
 
-    // Try to send email notification to admin, but don't fail the signup if SMTP is not configured
-    try {
-      const recipientEmail = process.env.EMAIL_TO || "your-receiving-email@example.com"; // replace in .env.local
-      const senderEmail = process.env.EMAIL_FROM || "no-reply@suryashaktienergies.com"; // replace in .env.local
+    // Try to send email notification to admin in the background, but don't fail or block the signup
+    const recipientEmail = process.env.EMAIL_TO || "your-receiving-email@example.com"; // replace in .env.local
+    const senderEmail = process.env.EMAIL_FROM || "no-reply@suryashaktienergies.com"; // replace in .env.local
 
-      await sendEmail({
-        from: senderEmail,
-        to: recipientEmail,
-        subject: `Newsletter subscription request from ${email}`,
-        text: `Please add ${email} to your newsletter list.`,
-        html: `<p><strong>Newsletter signup:</strong> ${email}</p>`,
-      });
-    } catch (emailError) {
+    sendEmail({
+      from: senderEmail,
+      to: recipientEmail,
+      subject: `Newsletter subscription request from ${email}`,
+      text: `Please add ${email} to your newsletter list.`,
+      html: `<p><strong>Newsletter signup:</strong> ${email}</p>`,
+    }).catch((emailError) => {
       console.warn("Newsletter admin notification skipped/failed (SMTP may not be configured):", emailError);
-    }
+    });
 
     return NextResponse.json({ success: true, message: storageResult.message });
   } catch (error) {

@@ -1,7 +1,6 @@
 "use client";
-
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import SpringButton from "@/components/SpringButton";
@@ -44,12 +43,12 @@ interface ProjectEntry {
   imageLayout?: ProjectImageLayout;
 }
 
-const projects: ProjectEntry[] = [
+const DEFAULT_PROJECTS: ProjectEntry[] = [
   {
     id: "01",
     title: "Industrial Rooftop Solar Project",
     location: "Ahmedabad , Gujrat",
-    category: "Rooftop Solar",
+    category: "Solar PV",
     image: images.projects.project1,
     imageLayout: {
       // stageImageClass: "object-cover object-center opacity-60",
@@ -68,7 +67,7 @@ const projects: ProjectEntry[] = [
     id: "02",
     title: "Solar Street Light Installation",
     location: "Indore , Madhya Pradhesh",
-    category: "Street Lighting",
+    category: "Solar Street Light",
     image: images.projects.project2,
     stats: [
       { label: "Lights Installed", value: "250 +" },
@@ -82,7 +81,7 @@ const projects: ProjectEntry[] = [
     id: "03",
     title: "House SWH Installation",
     location: "Jaipur , Rajasthan",
-    category: "Water Heating",
+    category: "Solar WH",
     image: images.projects.project3,
     stats: [
       { label: "System Type", value: "ETC 300 LPD" },
@@ -96,7 +95,7 @@ const projects: ProjectEntry[] = [
     id: "04",
     title: "Community Solar Power Plant",
     location: "Pune , Maharashtra",
-    category: "Community Solar",
+    category: "Solar PV",
     image: images.projects.project4,
     stats: [
       { label: "Capacity", value: "150 kW" },
@@ -110,7 +109,7 @@ const projects: ProjectEntry[] = [
     id: "05",
     title: "Government Building Solar Installation",
     location: "Lucknow , Uttar Pradesh",
-    category: "Institutional",
+    category: "Solar PV",
     image: images.projects.project5,
     stats: [
       { label: "Capacity", value: "200 kW" },
@@ -130,14 +129,38 @@ const impactStats = [
 ];
 
 export default function Projects() {
+  const [projects, setProjects] = useState<ProjectEntry[]>(DEFAULT_PROJECTS);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(0);
   const [lightboxProject, setLightboxProject] = useState<ProjectEntry | null>(null);
   const [showDetails, setShowDetails] = useState(false);
-  const active = projects[activeIndex];
+
+  useEffect(() => {
+    let active = true;
+    async function fetchProjects() {
+      try {
+        const res = await fetch("/api/projects", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.success && data.projects && active) {
+          setProjects(data.projects);
+        }
+      } catch (err) {
+        console.error("Failed to load projects:", err);
+      }
+    }
+    fetchProjects();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const activeIndexToUse = activeIndex >= projects.length ? 0 : activeIndex;
+  const active = projects[activeIndexToUse] || null;
 
   const goTo = (index: number) => {
-    setDirection(index > activeIndex ? 1 : -1);
+    if (projects.length === 0) return;
+    setDirection(index > activeIndexToUse ? 1 : -1);
     setActiveIndex(index);
     setShowDetails(false);
   };
@@ -149,14 +172,43 @@ export default function Projects() {
   };
 
   const goPrev = () => {
-    const next = (activeIndex - 1 + projects.length) % projects.length;
+    if (projects.length === 0) return;
+    const next = (activeIndexToUse - 1 + projects.length) % projects.length;
     goTo(next);
   };
 
   const goNext = () => {
-    const next = (activeIndex + 1) % projects.length;
+    if (projects.length === 0) return;
+    const next = (activeIndexToUse + 1) % projects.length;
     goTo(next);
   };
+
+  if (projects.length === 0) {
+    return (
+      <section id="projects" className="relative overflow-hidden py-16 lg:py-14.25">
+        <div className="absolute inset-0">
+          <Image
+            src={images.projects.background}
+            alt=""
+            fill
+            className="object-cover opacity-10"
+            unoptimized
+          />
+        </div>
+        <div className="relative mx-auto max-w-360 px-6 lg:px-10">
+          <SectionHeading
+            label="OUR PROJECTS"
+            lineSrc={images.products.line}
+            title="Powering Real Impact"
+            subtitle="From Rooftop to Communities , delivering clean energy where it matters the most ."
+          />
+          <div className="text-center py-16 bg-white/5 backdrop-blur-sm rounded-3xl border border-brand-blue/10 p-8 shadow-card">
+            <p className="font-afacad text-lg text-brand-blue/60">No projects available at the moment. Check back soon!</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="projects" className="relative overflow-hidden py-16 lg:py-14.25">
