@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-abhaya: var(--font-abhaya);
+  --font-afacad: var(--font-afacad);
+  --font-capriola: var(--font-capriola);
+  --color-brand-blue: #0d0d3e;
+  --color-brand-green: #16be30;
+  --color-brand-navy: #10108d;
+  --color-accent-green: #00ff26;
+  --color-accent-blue: #2222a4;
+}
+
+.font-abhaya {
+  font-family: var(--font-abhaya), serif;
+}
+
+.font-afacad {
+  font-family: var(--font-afacad), sans-serif;
+}
+
+.font-capriola {
+  font-family: var(--font-capriola), sans-serif;
+}
+
+.text-shadow-hero {
+  text-shadow: 0px 4px 20px black;
+}
+
+.text-shadow-btn {
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+.shadow-card {
+  box-shadow:
+    0px -4px 4px 0px rgba(0, 0, 0, 0.25),
+    0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.calc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 20px;
+  outline: none;
+  background: linear-gradient(
+    to right,
+    #00ff26 0%,
+    #00ff26 var(--slider-fill, 0%),
+    #b5adad var(--slider-fill, 0%),
+    #b5adad 100%
+  );
+}
+
+.calc-results-header {
+  background: linear-gradient(86deg, rgb(13, 13, 62) 0%, rgb(34, 34, 164) 65.4%);
+}
+
+.solutions-card-water-heater {
+  background: linear-gradient(
+    211deg,
+    rgb(13, 13, 62) 35.35%,
+    rgb(14, 14, 66) 5.35%,
+    rgb(34, 34, 164) 110.21%
+  );
+}
+
+.chart-svg-label {
+  font-family: var(--font-afacad), sans-serif;
+}
+
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00ff26;
+  box-shadow: 0 0 6px rgba(22,190,48,0.4);
+  cursor: pointer;
+}
+
+.calc-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00ff26;
+  border: none;
+  box-shadow: 0 0 6px rgba(22,190,48,0.4);
+  cursor: pointer;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
